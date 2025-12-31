@@ -1,64 +1,91 @@
-# python-project-template
+# Python Project Template
 
-A Python Project Template for reusability
-
-<!-- Optional -->
-<!-- ![<PROJECT_NAME>](<OG_IMAGE_URL>) -->
-
-<ONE_LINER_PITCH>
+A modern, "one-click" setup Python project template for reusability.  
+*Supports macOS, Linux, and Windows (via WSL or Git Bash)*.
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/justmalhar/python-project-template?style=social)](../../stargazers)
-
-## What is this?
-
-**python-project-template** is A Python Project Template for reusability.
-
-- ✅ <What it does>
-- ✅ <Who it’s for>
-- ✅ <Why it exists>
-
----
 
 ## Features
 
-- **<Feature 1>** — <benefit>
-- **<Feature 2>** — <benefit>
-- **<Feature 3>** — <benefit>
+- ⚡️ **Blazing Fast Setup**: Auto-detects and installs [`uv`](https://github.com/astral-sh/uv) for lightning-fast upgrades, falling back to standard `pip` if needed.
+- 📦 **Standard Structure**: Uses the `src/` layout for better packaging handling and import safety.
+- 🔧 **Configuration**: Ready-to-go `pyproject.toml`, `.env` handling, and `logging`.
+- 🤖 **Agent Ready**: Includes `AGENTS.md` to guide AI coding assistants.
+- 🐳 **Docker Ready**: Multi-stage `Dockerfile` included.
+- 🚀 **CI/CD**: GitHub Actions workflow for linting and testing.
 
 ## Getting Started
 
-### Prerequisites
-- Git installed on your system (Comes default on macOS)
-- GitHub account (for repository access)
+### 1. Create a New Project
 
+You can use this repository as a template to start your own project.
 
+**Option A: GitHub Template Button**  
+Click the "Use this template" button at the top of the repository page.
 
-## Usage
-
-### Installation
+**Option B: Clone and Rename**
 ```bash
-# Clone the repository
-git clone https://github.com/justmalhar/python-project-template.git
-cd python-project-template
+git clone https://github.com/justmalhar/python-project-template.git my-new-project
+cd my-new-project
+rm -rf .git  # Optional: remove history to start fresh
+git init     # Optional: initialize new repo
 ```
 
-### Setup & Configure
-```
-cd python-project-template
+### 2. One-Click Setup
+
+Run the setup script to initialize your environment. This script will:
+1. Check for `uv` (installs it if missing).
+2. Create a virtual environment (`.venv`).
+3. Install dependencies from `requirements.txt`.
+4. Create `.env` from `.env.example`.
+
+```bash
 ./setup.sh
 ```
 
-### Run
+### 3. Run the Application
+
 ```bash
-# Put the one true command for your project here
-# examples:
-# make dev
-# ./run.sh
-# python -m <module>
-# npm run dev
-<START_COMMAND>
+# Activate the environment
+source .venv/bin/activate
+
+# Run the app
+python -m python_project_template.main
 ```
+
+## Project Structure
+
+```text
+.
+├── .github/workflows/    # CI/CD pipelines
+├── src/
+│   └── python_project_template/  # Your source code (rename this!)
+│       ├── __init__.py
+│       └── main.py       # Entry point
+├── AGENTS.md             # Instructions for AI Agents
+├── Dockerfile            # Docker build definition
+├── pyproject.toml        # Build system & config
+├── README.md             # This file
+├── requirements.txt      # Project dependencies
+└── setup.sh              # Setup automation script
+```
+
+## Development
+
+- **Add Dependencies**:
+  ```bash
+  # Using uv (fast)
+  uv pip install package_name
+  # Or standard pip
+  pip install package_name
+  ```
+  *Remember to update `requirements.txt`!*
+
+- **Docker**:
+  ```bash
+  docker build -t my-app .
+  docker run my-app
+  ```
 
 ## Contributing
 
@@ -69,6 +96,7 @@ cd python-project-template
 5. Open a Pull Request
 
 ## License
+
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ---
@@ -76,12 +104,5 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## About Me
 
 Malhar Ujawane
-• Twitter/X: https://x.com/justmalhar
-• LinkedIn: https://linkedin.com/in/justmalhar
-• GitHub: https://github.com/justmalhar
-• Website: https://malharujawane.com
-• Ko-fi: https://ko-fi.com/justmalhar
-
-#### Repo Created with
-
-- [Git Repository Setup Automator](https://github.com/justmalhar/git-repo-setup-automator)  
+• Twitter/X: [https://x.com/justmalhar](https://x.com/justmalhar)
+• GitHub: [https://github.com/justmalhar](https://github.com/justmalhar)
